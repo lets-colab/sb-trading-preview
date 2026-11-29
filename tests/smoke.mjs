@@ -647,6 +647,16 @@ for (const [width, height] of [[320, 568], [390, 844]]) {
   for (const [rule, passed] of Object.entries(layout.checks)) check(passed, `phone ${width}x${height}: ${rule}${passed ? '' : ' (' + JSON.stringify(layout.boxes) + ')'}`);
   await mobileContext.close();
 }
+// With scripting disabled, enquiry details cannot become URL query parameters.
+const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const staticPage = await staticContext.newPage();
+await staticPage.goto(ORIGIN + '/#enquire');
+check(await staticPage.locator('#enquiryForm').isHidden(), 'phone without JavaScript: the interactive enquiry form is hidden');
+check((await staticPage.locator('#enquiryForm').getAttribute('method')) === 'dialog', 'the interactive form cannot submit buyer details as a native URL request');
+const fallback = staticPage.getByRole('link', { name: 'Contact SB Trading on WhatsApp' });
+check(await fallback.isVisible() && (await fallback.getAttribute('href')) === 'https://wa.me/8801878707910', 'phone without JavaScript: buyers have direct access to the published WhatsApp contact');
+check(await staticPage.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Products' }).isVisible(), 'phone without JavaScript: the main navigation remains available');
+await staticContext.close();
 await browser.close(); server.close();
 console.log(failures ? `\n${failures} failing` : '\nall passing');
 process.exit(failures ? 1 : 0);

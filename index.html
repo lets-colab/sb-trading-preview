@@ -10,8 +10,15 @@
 <link rel="icon" href="assets/img/sb-mark.webp?v=76915d71" type="image/webp">
 <link rel="preload" href="assets/vendor/fonts/gloock-latin-400-normal.woff2?v=9389ada8" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/schibsted-grotesk-latin-wght-normal.woff2?v=4c8b93f4" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=a43b02ab">
-<noscript><style>.sound-toggle,.menu-toggle,.chapters,.rifat,.form-toggle{display:none!important}</style></noscript>
+<link rel="stylesheet" href="styles.css?v=b9c8c3ee">
+<noscript><style>
+  .sound-toggle,.menu-toggle,.chapters,.rifat,.form-toggle,.top>.btn-small{display:none!important}
+  .top{position:static}
+  @media (max-width:900px){
+    .top{flex-wrap:wrap}
+    .top>.nav{position:static;width:100%;flex-direction:row;flex-wrap:wrap;padding:0;border:0;background:none;box-shadow:none}
+  }
+</style></noscript>
 </head>
 <!-- data-whatsapp: SB Trading's WhatsApp number, international format, digits only (+880 1878-707910, given by the owner on 10 Nov 2026). Empty disables the WhatsApp hand-off. -->
 <body data-whatsapp="8801878707910" data-rifat-endpoint="">
@@ -196,11 +203,14 @@
       </aside>
     </div>
 
-    <noscript><p class="lede">Rifat needs JavaScript. The quotation form below works on its own.</p></noscript>
+    <noscript>
+      <p class="lede">For a quotation, contact SB Trading on WhatsApp and include the product and destination country.</p>
+      <p><a class="btn" id="enquiryFallback" href="https://wa.me/8801878707910">Contact SB Trading on WhatsApp</a></p>
+    </noscript>
 
     <div class="form-alt">
       <button class="form-toggle" id="formToggle" type="button" aria-expanded="false" aria-controls="enquiryForm">Prefer a form? <span aria-hidden="true">↓</span></button>
-      <form class="form" id="enquiryForm" novalidate>
+      <form class="form" id="enquiryForm" method="dialog" hidden novalidate>
         <div class="row">
           <div class="field"><label for="f-product">Product <span class="req">required</span></label>
             <select id="f-product" name="product" required aria-describedby="e-product">

@@ -14,3 +14,6 @@
   Cache-Control: private, max-age=31536000, immutable
 /site.js
   Cache-Control: private, max-age=31536000, immutable
+
+/sitemap.xml
+  X-Robots-Tag: noindex, nofollow
