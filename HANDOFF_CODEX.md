@@ -1,5 +1,7 @@
 # Handoff: SB Trading website (for Codex / ChatGPT), updated 21 Nov 2026
 
+**Contact update (29 Nov 2026):** SB Trading confirmed WhatsApp **+880 1309-231000** (`https://wa.me/8801309231000`). This supersedes the old number in the historical notes below. The verified company profile is https://www.linkedin.com/company/sbtrading007/.
+
 Read this file, then `PRODUCT.md` (brand and product brief) and `README.md` (file map). This repo is the SB Trading client-review site.
 
 ## Start here, Codex / ChatGPT (latest state, 21 Nov 2026)

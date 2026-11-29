@@ -371,7 +371,7 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
     await q.fill('#f-name', 'Ayesha Rahman'); await q.fill('#f-email', 'ayesha@example.com'); await q.fill('#f-qty', '500'); await q.fill('#f-country', 'Belgium');
     await q.click('#enquiryForm button[type=submit]'); await q.waitForTimeout(700);
     const done = await q.evaluate(() => ({ wa: document.getElementById('quoteWa')?.getAttribute('href') || '', shown: !document.getElementById('quoteDone')?.hidden, ticket: document.getElementById('ticketList').textContent }));
-    check(done.shown && /^https:\/\/wa\.me\/8801878707910\?text=/.test(done.wa) && /Grade B/.test(done.ticket) && /Belgium/.test(done.ticket),
+    check(done.shown && /^https:\/\/wa\.me\/8801309231000\?text=/.test(done.wa) && /Grade B/.test(done.ticket) && /Belgium/.test(done.ticket),
       `${name}: the quote is prepared in the drawer, fills "Your enquiry", and offers Send on WhatsApp there (${done.wa.slice(0, 40)})`);
     await q.keyboard.press('Escape');
     await q.waitForFunction(() => !document.getElementById('productSheet').open, null, { timeout: 5000 }).catch(() => {});
@@ -486,7 +486,7 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
   check(/enquiry is ready/i.test(await p.textContent('#rifatLog')), `${name}: Rifat says the enquiry is ready`);
   check((await p.getAttribute('#waSend', 'aria-disabled')) === 'false', `${name}: WhatsApp is enabled once the enquiry is ready`);
   const wa = new URL(await p.getAttribute('#waSend', 'href'));
-  check(wa.origin + wa.pathname === 'https://wa.me/8801878707910' && /Japan/.test(wa.searchParams.get('text') || ''), `${name}: WhatsApp opens SB Trading's number with the enquiry filled in`);
+  check(wa.origin + wa.pathname === 'https://wa.me/8801309231000' && /Japan/.test(wa.searchParams.get('text') || ''), `${name}: WhatsApp opens SB Trading's number with the enquiry filled in`);
   check((await p.getAttribute('#waSend', 'target')) === '_blank', `${name}: WhatsApp opens in a new tab`);
 
   // plain form alternative
@@ -658,7 +658,7 @@ await staticPage.goto(ORIGIN + '/#enquire');
 check(await staticPage.locator('#enquiryForm').isHidden(), 'phone without JavaScript: the interactive enquiry form is hidden');
 check((await staticPage.locator('#enquiryForm').getAttribute('method')) === 'dialog', 'the interactive form cannot submit buyer details as a native URL request');
 const fallback = staticPage.getByRole('link', { name: 'Contact SB Trading on WhatsApp' });
-check(await fallback.isVisible() && (await fallback.getAttribute('href')) === 'https://wa.me/8801878707910', 'phone without JavaScript: buyers have direct access to the published WhatsApp contact');
+check(await fallback.isVisible() && (await fallback.getAttribute('href')) === 'https://wa.me/8801309231000', 'phone without JavaScript: buyers have direct access to the published WhatsApp contact');
 check(await staticPage.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Products' }).isVisible(), 'phone without JavaScript: the main navigation remains available');
 await staticContext.close();
 await browser.close(); server.close();
