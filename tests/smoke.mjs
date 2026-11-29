@@ -174,6 +174,10 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
       voice: window.__story?.src.includes('/assets/voice/ch-grove.mp3') && !window.__story.paused, idx: document.querySelector('.hud-name').textContent }));
     check(grove.ac === 1 && grove.sound === 'true' && (await prog()) > 0.11 && grove.on && /^Everything SB Trading supplies begins as a living plant/.test(grove.sub) && grove.voice && grove.idx === 'The grove',
       `${name}: "Click to enter" turns Sound on and flies to the grove as the narrator speaks it, with its subtitle (${JSON.stringify(grove)})`);
+    if (touch) {
+      const clear = await q.evaluate(() => document.querySelector('.film-label').getBoundingClientRect().top >= document.querySelector('.hud-next').getBoundingClientRect().bottom);
+      check(clear, `${name}: the cinematic attribution stays clear of the next chapter control`);
+    }
     { // once the film is under way the gate's 3D stops drawing (it costs nothing while the footage plays)
       const frames = () => q.evaluate(() => Number(document.querySelector('.gate-3d')?.dataset.frames || 0));
       const f1 = await frames(); await q.waitForTimeout(900); const f2 = await frames();
@@ -647,6 +651,16 @@ for (const [width, height] of [[320, 568], [390, 844]]) {
   for (const [rule, passed] of Object.entries(layout.checks)) check(passed, `phone ${width}x${height}: ${rule}${passed ? '' : ' (' + JSON.stringify(layout.boxes) + ')'}`);
   await mobileContext.close();
 }
+// With scripting disabled, enquiry details cannot become URL query parameters.
+const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const staticPage = await staticContext.newPage();
+await staticPage.goto(ORIGIN + '/#enquire');
+check(await staticPage.locator('#enquiryForm').isHidden(), 'phone without JavaScript: the interactive enquiry form is hidden');
+check((await staticPage.locator('#enquiryForm').getAttribute('method')) === 'dialog', 'the interactive form cannot submit buyer details as a native URL request');
+const fallback = staticPage.getByRole('link', { name: 'Contact SB Trading on WhatsApp' });
+check(await fallback.isVisible() && (await fallback.getAttribute('href')) === 'https://wa.me/8801878707910', 'phone without JavaScript: buyers have direct access to the published WhatsApp contact');
+check(await staticPage.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Products' }).isVisible(), 'phone without JavaScript: the main navigation remains available');
+await staticContext.close();
 await browser.close(); server.close();
 console.log(failures ? `\n${failures} failing` : '\nall passing');
 process.exit(failures ? 1 : 0);

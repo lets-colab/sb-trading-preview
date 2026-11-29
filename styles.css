@@ -440,7 +440,7 @@ html.at-end .tray{opacity:0;pointer-events:none;transform:translateY(12px)}
 
 /* ------------------------------------------------------------ footer */
 .foot{padding:48px var(--gutter) 110px;border-top:1px solid var(--line-2);font-size:14px;color:var(--dim)}
-.foot p{max-width:68ch;margin:0 0 10px}
+.foot p{max-width:60ch;margin:0 0 10px}
 .foot a{color:var(--cloud)}
 
 /* ------------------------------------------------------------ phones: arch on top, text below, inside the pinned stage */
@@ -587,18 +587,19 @@ html:not(.motion) .film .say{position:static;width:auto;height:auto;overflow:vis
 .motion .film-canvas{transition:transform .9s var(--ease)}
 .film-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* with motion the film's source label is a small line at the edge of the picture */
-.motion .film-label{left:auto;right:var(--gutter);bottom:24px;max-width:min(44vw,420px);padding:0;background:none;font:600 10px/1.5 var(--text);letter-spacing:.12em;text-transform:uppercase;text-align:right;color:var(--mist);text-shadow:0 0 10px #051222}
+.motion .film-label{left:auto;right:var(--gutter);bottom:24px;max-width:min(44vw,420px);padding:0;background:none;font:600 11px/1.5 var(--text);letter-spacing:.12em;text-transform:uppercase;text-align:right;color:var(--mist);text-shadow:0 0 10px #051222}
 /* while the film fills the screen the page's chrome steps back: the chapter bar leaves, the header keeps its marks */
 html.in-film .chapters{opacity:0;pointer-events:none}
 html.in-film:not(.film-live) .top>.btn-small{opacity:0;pointer-events:none;visibility:hidden} /* the gate only: Ask Rifat returns in the chapters */
 html.in-film .top .sound-toggle,html.in-film .top .menu-toggle{background:transparent;border-color:transparent}
-.chapters,.top>.btn-small,.top .sound-toggle,.top .menu-toggle{transition:visibility .5s,opacity .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease)}
+.chapters,.top .sound-toggle,.top .menu-toggle{transition:visibility .5s,opacity .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease)}
+.top>.btn-small{transition:background .5s var(--ease),border-color .5s var(--ease)}
 @media (max-width:640px){
   .motion .gate{padding:96px var(--gutter) 150px}
   .motion .gate-foot{bottom:64px} /* above the footage label */
   .motion .gate-meta{top:84px}
-  .subtitle{bottom:120px;font-size:17px}
-  .hud-next{bottom:52px}
+  .subtitle{bottom:154px;font-size:17px}
+  .hud-next{bottom:90px}
   .hud-index{bottom:18px}
   .motion .film-label{bottom:14px;max-width:52vw}
   /* phones: a ring's label is its name in a small pill beside it, so the cases behind stay visible; "Hear its story"
