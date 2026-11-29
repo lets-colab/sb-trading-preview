@@ -3,7 +3,7 @@
 // Explore stage (three families in arched windows, stage 04), the ordering fibre line, the chapter bar, and the
 // opt-in sound. Motion (motion.dev, MIT) runs reveals; Lenis (MIT) smooths wheel scrolling. Rifat (stage 05) lives
 // in assets/rifat.js. All content is in the HTML: without JavaScript, or with reduced motion, it reads as a document.
-import { createRifat } from './assets/rifat.js?v=0e796418';
+import { createRifat } from './assets/rifat.js?v=1ee821ec';
 
 // Every file is loaded at a versioned address (?v= and a hash of its contents, kept current by tools/stamp.mjs), so a
 // returning visitor's cache can never pair this page with an old file. The film's frames share one tag for the folder.

@@ -23,7 +23,7 @@ export const KNOWLEDGE = [
   { id: 'unconfirmed', topic: 'What the team confirms', keywords: 'price prices cost moq minimum order lead time delivery shipping incoterms fob cif port certification certificate stock availability origin',
     text: 'Prices, minimum order quantities, stock, lead times, origin and export ports, shipping terms and certifications all come from SB Trading\'s team with the quotation. I can make sure your question reaches them in your enquiry.' },
   { id: 'contact', topic: 'Contacting SB Trading', keywords: 'contact whatsapp phone number call reach team email talk human person',
-    text: 'SB Trading\'s team works on WhatsApp at +880 1878-707910. Once your enquiry is ready, the Send on WhatsApp button opens it there with everything filled in; nothing is sent until you press send.' },
+    text: 'SB Trading\'s team works on WhatsApp at +880 1309-231000. Once your enquiry is ready, the Send on WhatsApp button opens it there with everything filled in; nothing is sent until you press send.' },
   { id: 'rifat', topic: 'About Rifat', keywords: 'rifat who are you ai bot robot human real person assistant',
     text: 'I am Rifat, SB Trading\'s AI assistant, not a person. I answer questions about the range, prepare your enquiry and hand it to SB Trading\'s team on WhatsApp. The team replies to the enquiry, not me.' },
   { id: 'history-bamboo', topic: 'The story of bamboo', keywords: 'bamboo history story grass grow fast sustainable regrow roots tradition',
