@@ -598,8 +598,8 @@ html.in-film .top .sound-toggle,html.in-film .top .menu-toggle{background:transp
   .motion .gate{padding:96px var(--gutter) 150px}
   .motion .gate-foot{bottom:64px} /* above the footage label */
   .motion .gate-meta{top:84px}
-  .subtitle{bottom:120px;font-size:17px}
-  .hud-next{bottom:52px}
+  .subtitle{bottom:154px;font-size:17px}
+  .hud-next{bottom:90px}
   .hud-index{bottom:18px}
   .motion .film-label{bottom:14px;max-width:52vw}
   /* phones: a ring's label is its name in a small pill beside it, so the cases behind stay visible; "Hear its story"

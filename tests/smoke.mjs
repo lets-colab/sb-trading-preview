@@ -174,6 +174,10 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
       voice: window.__story?.src.includes('/assets/voice/ch-grove.mp3') && !window.__story.paused, idx: document.querySelector('.hud-name').textContent }));
     check(grove.ac === 1 && grove.sound === 'true' && (await prog()) > 0.11 && grove.on && /^Everything SB Trading supplies begins as a living plant/.test(grove.sub) && grove.voice && grove.idx === 'The grove',
       `${name}: "Click to enter" turns Sound on and flies to the grove as the narrator speaks it, with its subtitle (${JSON.stringify(grove)})`);
+    if (touch) {
+      const clear = await q.evaluate(() => document.querySelector('.film-label').getBoundingClientRect().top >= document.querySelector('.hud-next').getBoundingClientRect().bottom);
+      check(clear, `${name}: the cinematic attribution stays clear of the next chapter control`);
+    }
     { // once the film is under way the gate's 3D stops drawing (it costs nothing while the footage plays)
       const frames = () => q.evaluate(() => Number(document.querySelector('.gate-3d')?.dataset.frames || 0));
       const f1 = await frames(); await q.waitForTimeout(900); const f2 = await frames();
