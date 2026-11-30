@@ -312,14 +312,14 @@ export function createRifat({ root, whatsapp = '', cue = () => {}, reduced = fal
   function setMode(m) {
     mode = m;
     root.dataset.mode = m;
-    modeLabel.textContent = m === 'ai' ? 'AI assistant · online' : 'Guided mode · AI not connected yet';
+    modeLabel.textContent = m === 'ai' ? 'AI assistant · online' : 'Guided mode · enquiry assistant';
   }
   async function greet() {
     if (mode === 'ai') {
       return rifatSays('Hello, I’m Rifat, SB Trading’s AI assistant. Ask me about the bamboo, banana fibre yarn or banana bark and leaves, or tell me what you need and I’ll prepare your enquiry. Prices, stock and lead times come from SB Trading’s team.',
         ['What do you supply?', 'I need a quotation']);
     }
-    return askNext('Hello, I’m Rifat. On this preview the AI is not connected yet, so I’ll guide you through a few questions and prepare your enquiry for SB Trading’s team. ');
+    return askNext('Hello, I’m Rifat. I’ll help you choose a product and prepare a WhatsApp enquiry for SB Trading’s team. ');
   }
   async function start() {
     if (started) return;

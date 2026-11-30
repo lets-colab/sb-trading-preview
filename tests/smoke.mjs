@@ -42,30 +42,20 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
   p.on('request', (r) => { const u = r.url(); if (!u.startsWith(ORIGIN) && !u.startsWith('data:') && !u.startsWith('blob:')) external.push(u); });
   await p.goto(ORIGIN + '/'); await p.waitForTimeout(3000);
   check((await p.evaluate(() => window.__ac)) === 0, `${name}: no AudioContext before the visitor's first gesture`);
-  // the film names the source of the shot on screen (stock or generated), and never claims it as SB Trading's own
-  const labelAt = async (x, want) => {
-    await p.evaluate((q) => { const f = document.getElementById('film'); scrollTo(0, f.offsetTop + (f.offsetHeight - innerHeight) * q); }, x);
-    await p.waitForFunction((src) => new RegExp(src, 'i').test(document.querySelector('.film-label').textContent), want.source, { timeout: 15000 }).catch(() => {}); // the film eases to the scroll position
-    return p.evaluate(() => document.querySelector('.film-label').textContent.trim());
-  };
-  // the film is the owner's reference journey (tools/build-film.py): generated footage throughout, labelled as such
-  const topLabel = await labelAt(0.02, /generated footage/);
-  check(/^This shot: generated footage, not SB Trading's own\.$/.test(topLabel), `${name}: from the first frame (the bamboo grove) the label names generated footage (${topLabel})`);
+  check(await p.locator('.film-label').count() === 0, 'no film attribution overlay');
+  check(await p.getByRole('link', { name: 'Explore products' }).isVisible(), 'catalogue link is visible at the opening');
   const dustLit = await p.evaluate(() => { const c = document.querySelector('.dust'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++; return n; });
   check(dustLit > 20, `${name}: dust motes are drawn over the opening (${dustLit} lit pixels)`);
-  const shots = [[0.25, /generated footage/i], [0.5, /generated footage/i], [0.95, /generated footage/i]];
-  const seen = [];
-  for (const [x, want] of shots) { const t = await labelAt(x, want); seen.push(`${x}: ${t}`); if (!want.test(t) || !/not SB Trading's own/.test(t) || /Pexels|stock/i.test(t)) seen.push('MISMATCH'); }
-  check(!seen.includes('MISMATCH'), `${name}: through the whole film the label names generated footage and never stock (${seen.filter((s) => s !== 'MISMATCH').join(' | ')})`);
-  { // the label follows the frame actually on the canvas: with frames 1-30 failing to load, frame 30 is drawn from the
-    // nearest loaded frame and the label still names that frame's source (Codex finding on #16)
+  { // Failed opening frames still allow subsequent frames to draw.
     const q = await ctx.newPage();
     await q.route(/\/assets\/film\/[dm]\/0(0[1-9]|[12][0-9]|30)\.webp(\?|$)/, (r) => r.abort());
     await q.goto(ORIGIN + '/'); await q.waitForTimeout(2500);
     await q.evaluate(() => { const f = document.getElementById('film'); scrollTo(0, f.offsetTop + (f.offsetHeight - innerHeight) * (29 / 238)); });
-    await q.waitForFunction(() => /generated footage, not/i.test(document.querySelector('.film-label').textContent), null, { timeout: 15000 }).catch(() => {});
-    const t = await q.evaluate(() => document.querySelector('.film-label').textContent.trim());
-    check(/generated footage, not SB Trading's own/.test(t) && !/Pexels/.test(t), `${name}: the label follows the frame drawn, not the frame asked for (${t})`);
+    const recovered = await q.waitForFunction(() => {
+      const canvas = document.querySelector('.film-canvas');
+      return canvas.getContext('2d').getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data[3] > 0;
+    }).then(() => true, () => false);
+    check(recovered, 'film still draws when the opening frames are unavailable');
     await q.close();
   }
   { // entering, the live 3D grove gives way to lines traced from the footage itself (on its stalks and leaves, not
@@ -151,7 +141,7 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
         hiddenStops: [...document.querySelectorAll('#film .beat[data-ch] a[href], #film .beat[data-ch] button')].filter((el) => el.getClientRects().length > 0 && !el.closest('[inert]')).map((el) => el.textContent.trim()) };
     });
     check(gate.hiddenStops.length === 0, `${name}: no link or button hidden in the film's chapters is a keyboard stop (${JSON.stringify(gate.hiddenStops)})`);
-    check(gate.title === 'From leaf to fibre.' && gate.enter === (touch ? 'Tap to enter' : 'Click to enter') && gate.lines > 40 && gate.drawn === gate.lines && gate.foot,
+    check(gate.title === 'From leaf to fibre.' && gate.enter === 'Watch the film' && gate.lines > 40 && gate.drawn === gate.lines && gate.foot,
       `${name}: the film opens on a gate drawn in fine lines, with its title and "Click to enter" (${JSON.stringify({ title: gate.title, enter: gate.enter, lines: gate.lines, drawn: gate.drawn })})`);
     { // the gate is live 3D: a wireframe drawn every frame (counted on the canvas), turning toward the pointer
       const lit = () => q.evaluate(() => { const c = document.querySelector('.gate-3d'); if (!c) return { live: false };
@@ -174,10 +164,6 @@ for (const [name, viewport, touch] of [['desktop 1440', { width: 1440, height: 9
       voice: window.__story?.src.includes('/assets/voice/ch-grove.mp3') && !window.__story.paused, idx: document.querySelector('.hud-name').textContent }));
     check(grove.ac === 1 && grove.sound === 'true' && (await prog()) > 0.11 && grove.on && /^Everything SB Trading supplies begins as a living plant/.test(grove.sub) && grove.voice && grove.idx === 'The grove',
       `${name}: "Click to enter" turns Sound on and flies to the grove as the narrator speaks it, with its subtitle (${JSON.stringify(grove)})`);
-    if (touch) {
-      const clear = await q.evaluate(() => document.querySelector('.film-label').getBoundingClientRect().top >= document.querySelector('.hud-next').getBoundingClientRect().bottom);
-      check(clear, `${name}: the cinematic attribution stays clear of the next chapter control`);
-    }
     { // once the film is under way the gate's 3D stops drawing (it costs nothing while the footage plays)
       const frames = () => q.evaluate(() => Number(document.querySelector('.gate-3d')?.dataset.frames || 0));
       const f1 = await frames(); await q.waitForTimeout(900); const f2 = await frames();
@@ -631,7 +617,7 @@ for (const [width, height] of [[320, 568], [390, 844]]) {
     const headline = document.querySelector('.beat-hero h1');
     const heading = box(headline), header = box(document.querySelector('.top'));
     const action = box(document.querySelector('.beat-hero .hero-actions'));
-    const label = box(document.querySelector('.film-label'));
+    const catalogue = box(document.querySelector('.hero-actions a[href="#explore"]'));
     const controls = [...document.querySelectorAll('.top > .brand, .top > .menu-toggle, .top > .sound-toggle, .top > .btn')]
       .filter((el) => getComputedStyle(el).display !== 'none').map(box);
     const bounds = ({ x, y, width, height }) => [Math.round(x), Math.round(y), Math.round(width), Math.round(height)];
@@ -642,10 +628,10 @@ for (const [width, height] of [[320, 568], [390, 844]]) {
         controlsFit: controls.every((r) => r.left >= 0 && r.right <= innerWidth),
         controlsSeparated: controls.every((r, i) => i === 0 || r.left >= controls[i - 1].right - 1),
         headlineClearOfHeader: heading.top >= header.bottom + 8,
-        sourceClearOfAction: action.bottom + 8 <= label.top,
-        sourceVisible: label.left >= 0 && label.right <= innerWidth && label.bottom <= innerHeight,
+        actionsFit: action.bottom <= innerHeight,
+        catalogueVisible: catalogue.width > 0 && catalogue.height >= 44 && catalogue.left >= 0 && catalogue.right <= innerWidth,
       },
-      boxes: { heading: bounds(heading), header: bounds(header), action: bounds(action), label: bounds(label), controls: controls.map(bounds) },
+      boxes: { heading: bounds(heading), header: bounds(header), action: bounds(action), catalogue: bounds(catalogue), controls: controls.map(bounds) },
     };
   });
   for (const [rule, passed] of Object.entries(layout.checks)) check(passed, `phone ${width}x${height}: ${rule}${passed ? '' : ' (' + JSON.stringify(layout.boxes) + ')'}`);
