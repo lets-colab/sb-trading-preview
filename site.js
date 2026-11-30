@@ -158,7 +158,7 @@ if (gate && !reduced) {
     root.classList.add('gate-live');
   }).catch(gate3dFailed);
   const skip = (e) => { if (!gate3d?.intro) return false; gate3d.skip(); return true; };
-  film.addEventListener('click', (e) => { if (skip() && !e.target.closest('a[href]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  film.addEventListener('click', (e) => { if (skip() && !e.target.closest('a[href], .gate-enter')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, skip, { passive: true });
   // the handover (assets/filmtrace.js): as the visitor enters, lines traced from the footage's own opening frames draw
   // in over the film while the 3D grove fades, then dissolve as the footage brightens under them. Without it the
