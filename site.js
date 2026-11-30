@@ -3,7 +3,7 @@
 // Explore stage (three families in arched windows, stage 04), the ordering fibre line, the chapter bar, and the
 // opt-in sound. Motion (motion.dev, MIT) runs reveals; Lenis (MIT) smooths wheel scrolling. Rifat (stage 05) lives
 // in assets/rifat.js. All content is in the HTML: without JavaScript, or with reduced motion, it reads as a document.
-import { createRifat } from './assets/rifat.js?v=1ee821ec';
+import { createRifat } from './assets/rifat.js?v=a7b06e68';
 
 // Every file is loaded at a versioned address (?v= and a hash of its contents, kept current by tools/stamp.mjs), so a
 // returning visitor's cache can never pair this page with an old file. The film's frames share one tag for the folder.
@@ -29,7 +29,7 @@ let lastInput = 0; // the 3D studies draw only while the visitor scrolls or move
 // With sound on, a generated score plays under the cues. Its chord follows the chapter, its air follows scroll speed,
 // and two visuals answer it: --audio (its live level) brightens the light, and each mallet note leaves a ripple of
 // light where it sounds. Reduced motion keeps the music but drops both visuals.
-{ const g = document.querySelector('.gate-label'); if (g) g.textContent = `${VERB} to enter`; const n = document.querySelector('.hud-next'); if (n) n.textContent = `${VERB} to continue`; }
+{ const n = document.querySelector('.hud-next'); if (n) n.textContent = `${VERB} to continue`; }
 const sound = (() => {
   const btn = $('#soundToggle'), hint = $('#soundHint'), fx = $('.score-fx');
   let actx = null, engine = null, on = false, hinted = false, scene = { chapter: 0, family: 0 }, raf = 0;
@@ -158,7 +158,7 @@ if (gate && !reduced) {
     root.classList.add('gate-live');
   }).catch(gate3dFailed);
   const skip = (e) => { if (!gate3d?.intro) return false; gate3d.skip(); return true; };
-  film.addEventListener('click', (e) => { if (skip()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  film.addEventListener('click', (e) => { if (skip() && !e.target.closest('a[href]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, skip, { passive: true });
   // the handover (assets/filmtrace.js): as the visitor enters, lines traced from the footage's own opening frames draw
   // in over the film while the 3D grove fades, then dissolve as the footage brightens under them. Without it the
@@ -223,19 +223,6 @@ async function loadFrames() {
     if (step === 8) { root.style.setProperty('--load', '1'); root.classList.add('gate-ready'); }
     await idle();
   }
-}
-// The label names the source of the frame drawn on the canvas (frame ranges in data-shots; while frames load, or if one
-// fails, a neighbouring shot may be on screen, and the label follows it), so stock and generated footage are
-// never blurred together and nothing reads as SB Trading's own. Without motion the HTML's whole-film sentence stays.
-const filmLabel = $('.film-label', film);
-const filmShots = (filmLabel?.dataset.shots || '').split('|').filter(Boolean).map((s) => { const [r, src] = s.split(':'), [a, b] = r.split('-').map(Number); return { a, b, src }; });
-let filmShot = null;
-function labelShot(i) { // i: the index of the loaded frame on the canvas (not the one the scroll asked for), -1 before any
-  if (!filmLabel || i < 0) return;
-  const shot = filmShots.find((s) => i + 1 >= s.a && i + 1 <= s.b);
-  if (!shot || shot === filmShot) return;
-  filmShot = shot;
-  filmLabel.textContent = `This shot: ${shot.src}, not SB Trading's own.`;
 }
 // Film sound design (assets/sound.js), fired when scrolling forward crosses each moment, on the frame it happens
 // (assets/film/film.json: grove 0, showroom 55, hall 96, close 182, dome 204): leaves stirring in the grove, a culm
@@ -555,7 +542,7 @@ function tick(now = performance.now()) {
   const i = Math.round(filmP * (FRAMES - 1));
   if (i !== shown) draw(i);
   if (!reduced) {
-    beats(filmP); labelShot(drawnFrom); filmCues(i); chapters.update(now, p);
+    beats(filmP); filmCues(i); chapters.update(now, p);
     if (gate3d && !document.hidden) { // past the gate it clears once and rests
       try { gate3d.draw(now, filmP, target); } catch { gate3dFailed(); } // a draw that throws must not stop the film's loop
     }
