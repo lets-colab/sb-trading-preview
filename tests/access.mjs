@@ -41,7 +41,7 @@ const open = async (opts) => { const ctx = await browser.newContext(opts); const
     poster: getComputedStyle(document.querySelector('.film-poster')).display !== 'none',
     canvas: getComputedStyle(document.querySelector('.film-canvas')).display,
     beats: [...document.querySelectorAll('#film .beat')].every((b) => getComputedStyle(b).visibility === 'visible' && parseFloat(getComputedStyle(b).opacity) === 1),
-    label: document.querySelector('.film-label').textContent.trim(),
+    overlay: !!document.querySelector('.film-label'),
     explore: getComputedStyle(document.getElementById('explore')).position,
     gate3d: !!document.querySelector('.gate-3d') || document.documentElement.classList.contains('gate-live'),
   }));
@@ -49,7 +49,7 @@ const open = async (opts) => { const ctx = await browser.newContext(opts); const
   check(!s.gate3d, 'reduced motion: the opening stays the plain page, with no live 3D wireframe');
   check(p.__film === 0, `reduced motion: the film is a poster, so no film frames are downloaded (${p.__film} frame requests)`);
   check(s.poster && s.canvas === 'none' && s.beats, 'reduced motion: the film is a still poster with every caption visible');
-  check(/^Film: generated footage, not SB Trading's own/.test(s.label), `reduced motion: the film label keeps its whole-film sentence (${s.label})`);
+  check(!s.overlay, 'reduced motion: no shot attribution overlay');
   await p.evaluate(() => document.querySelector('#bamboo .product').scrollIntoView({ block: 'center' }));
   await p.click('#bamboo .product >> nth=0');
   const opened = await p.evaluate(() => { const d = document.getElementById('productSheet'); return d.open && getComputedStyle(d).transform === 'none' && d.getAnimations().length === 0; });

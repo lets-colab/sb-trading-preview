@@ -48,7 +48,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
   // the opening plays (banana fibres, the plant, the grove), then the title fades in over the grove
   await p.waitForFunction(() => document.querySelector('.gate-3d') && !document.documentElement.classList.contains('gate-intro'), null, { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(1600);
-  for (const sel of ['.gate h1', '.gate h1 em', '.gate-meta', '.gate-label', '.gate-foot']) await measure(p, name, 'the gate', sel);
+  for (const sel of ['.gate h1', '.gate h1 em', '.gate-meta', '.gate-label', '.gate .lede', '.gate .hero-actions .btn', '.gate-foot']) await measure(p, name, 'the gate', sel);
 
   const chapters = await p.evaluate(() => [...document.querySelectorAll('#film .beat[data-ch]')].map((b) => ({ key: b.dataset.ch, anchor: Number(b.dataset.anchor), text: b.querySelector('.say').textContent.trim() })));
   for (const c of chapters) {
@@ -63,7 +63,7 @@ for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, fals
       await measure(p, name, `${c.key}, ring name`, '.spot.on .spot-name:not(.sr)', k);
       await measure(p, name, `${c.key}, ring label`, '.spot.on .story-label', k);
     }
-    for (const sel of ['.hud-index', '.hud-next', '.film-label']) await measure(p, name, `${c.key}, edge`, sel);
+    for (const sel of ['.hud-index', '.hud-next']) await measure(p, name, `${c.key}, edge`, sel);
   }
   await ctx.close();
 }

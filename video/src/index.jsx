@@ -98,7 +98,7 @@ const Open = () => {
         {a} <span style={{ color: c.fibre }}>{b}</span>
       </div>
       <div style={{ maxWidth: 900, marginTop: 40, font: `400 ${wide ? 34 : 38}px/1.45 ${text}`, color: c.mist, opacity: lede, transform: `translateY(${(1 - lede) * 20}px)` }}>
-        {line('Natural materials for business buyers.')}
+        {line('Explore products')}
       </div>
     </AbsoluteFill>
   );
@@ -133,7 +133,7 @@ const End = () => {
       </div>
       <div style={{ marginTop: 54, display: 'inline-flex', alignItems: 'center', height: 84, padding: '0 46px', borderRadius: 999, background: c.fibre, color: c['ink-0'],
         font: `600 34px/1 ${text}`, opacity: pill, transform: `translateY(${(1 - pill) * 20}px)` }}>
-        {line('WhatsApp: +880 1878-707910')}
+        {line('WhatsApp: +880 1309-231000')}
       </div>
       <Img src={staticFile('img/sb-mark-light.webp')} style={{ width: 70, height: 'auto', marginTop: 60, opacity: mark }} />
     </AbsoluteFill>
